@@ -8,6 +8,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { versionInfoUtil } from '../../common/utils/versionInfoUtil'
 import { commonEnvPlugin } from '../../common/vite/commonEnvPlugin'
+import { appUpdatePwaOptions } from '../../common/vite/appUpdatePwa'
 import { localApiServerDiscoveryPlugin } from '../../common/vite/localApiServerDiscoveryPlugin'
 import pkg from './package.json'
 import manifest from './manifest.json'
@@ -28,14 +29,8 @@ export default defineConfig(({ mode }) => {
     vue(),
     legacy(),
     localApiServerDiscoveryPlugin(),
-    VitePWA({
-      registerType: "autoUpdate",
-      selfDestroying: true,
-      manifest: manifest,
-      devOptions: {
-        enabled: true
-      }
-    })
+    // The framework's detect-only update worker: no caching; useAppUpdate (App.vue) registers it.
+    VitePWA(appUpdatePwaOptions({ manifest }))
   ],
   define: {
     'import.meta.env.VITE_APP_VERSION_INFO': JSON.stringify(JSON.stringify(versionInfoUtil.getVersionInfo(pkg.version)))

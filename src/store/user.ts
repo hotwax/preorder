@@ -24,10 +24,6 @@ export const useUserStore = defineStore("user", {
   state: () => ({
     current: {} as any,
     permissions: [] as string[],
-    pwaState: {
-      updateExists: false,
-      registration: null as any,
-    },
     timeZones: [] as any[],
     oms: "",
     // The app version this deployment is pinned to. undefined = not resolved yet, "" = no version
@@ -166,10 +162,6 @@ export const useUserStore = defineStore("user", {
       } catch (error) {
         logger.error("Failed to fetch time zones", error);
       }
-    },
-    updatePwaState(payload: any) {
-      this.pwaState.registration = payload.registration;
-      this.pwaState.updateExists = payload.updateExists;
     },
     async postLogin() {
       // Start every login from an empty local database. The logout wipe does not always run: a
