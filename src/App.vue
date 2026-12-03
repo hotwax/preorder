@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { IonApp, IonRouterOutlet, IonSplitPane, loadingController } from '@ionic/vue';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { emitter, FastTravel, translate, useSessionChangeAlert } from '@common';
+import { emitter, FastTravel, translate, useSessionChangeAlert, useAppUpdate } from '@common';
 import { useAuth } from '@common/composables/useAuth';
 import { startAppDbSync } from '@/db/appDbSync';
 import Menu from '@/components/layout/Menu.vue';
@@ -49,7 +49,11 @@ function dismissLoader() {
   }
 }
 
+// Shows the framework's update toast; it never reloads on its own, so unsaved work is safe.
+const { startAppUpdateWatch } = useAppUpdate();
+
 onMounted(async () => {
+  startAppUpdateWatch();
   loader.value = await loadingController.create({
     message: translate("Click the backdrop to dismiss."),
     translucent: true,
